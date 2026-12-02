@@ -1,0 +1,418 @@
+@font-face {
+  font-family: Naskh;
+  src: url(font/NotoNaskhArabic-Regular.ttf);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fbf7ed;
+  color: #203e3c;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+header {
+  background: #174b47;
+  color: white;
+}
+header > *,
+main {
+  max-width: 1080px;
+  margin: auto;
+}
+.bar,
+nav,
+.row,
+.grid,
+.tiles,
+.choices,
+.keys,
+.numbers,
+.filters {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bar,
+nav {
+  padding: 12px 22px;
+}
+.brand {
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mark {
+  font: 30px Naskh;
+  background: #ffce6e;
+  color: #26443d;
+  border-radius: 12px;
+  padding: 0 10px;
+}
+#mode {
+  background: #fcdfa2;
+  color: #4c3b14;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-weight: 700;
+}
+#who {
+  margin-left: auto;
+}
+nav {
+  padding-top: 0;
+}
+nav a {
+  color: #fff4d4;
+  text-decoration: none;
+  padding: 5px 3px;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+main {
+  padding: 24px 20px 90px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0 0 0.55em;
+}
+h1 {
+  font-size: clamp(30px, 5vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+h2 {
+  font-size: 25px;
+  line-height: 1.25;
+}
+small,
+.muted {
+  color: #50645d;
+}
+.hero,
+.panel,
+.tile,
+.vcard {
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 22px;
+  margin: 0 0 16px;
+}
+.hero {
+  background: #d9efde;
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+}
+.hero p {
+  max-width: 65ch;
+}
+.panel,
+.vcard {
+  background: white;
+  border: 1px solid #dddccf;
+}
+.grid,
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr));
+  align-items: stretch;
+}
+.tile {
+  display: block;
+  text-decoration: none;
+  color: #193c39;
+  position: relative;
+  border: 1px solid #0001;
+  min-height: 130px;
+  background: var(--t, #dae9ff);
+  transition: transform 0.15s;
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.tile img {
+  width: 77px;
+  height: 70px;
+  float: right;
+  object-fit: contain;
+}
+.vcard {
+  padding: 14px;
+}
+.vcard img,
+.pic {
+  width: 85px;
+  height: 80px;
+  object-fit: contain;
+}
+.vcard summary {
+  cursor: pointer;
+}
+.ar,
+[lang="ar"],
+.keys button {
+  font:
+    normal 29px/1.75 Naskh,
+    serif;
+}
+.ar {
+  direction: rtl;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.tile .ar {
+  text-align: start;
+  font-size: 24px;
+}
+.panel .ar {
+  background: #f4f7f0;
+  padding: 8px 16px;
+  border-radius: 12px;
+}
+.eyebrow {
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.btn,
+button {
+  display: inline-block;
+  font: inherit;
+  color: white;
+  background: #12645a;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  font-weight: 650;
+}
+button.alt,
+.btn.alt {
+  color: #234942;
+  background: #eaf0e6;
+}
+.record {
+  background: #98395e;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #da8526;
+  outline-offset: 2px;
+}
+input,
+select,
+textarea {
+  max-width: 100%;
+  border: 1px solid #90a59a;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  background: white;
+  color: #203e3c;
+}
+label {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+}
+.form {
+  max-width: 540px;
+}
+.form input {
+  width: 100%;
+}
+.numbers,
+.keys,
+.choices {
+  gap: 7px;
+  margin: 12px 0;
+}
+.numbers button,
+.keys button,
+.choices button {
+  background: white;
+  border: 1px solid #abb8ab;
+  color: #26423f;
+  min-width: 43px;
+  min-height: 43px;
+}
+.numbers .ok,
+.good {
+  background: #d9efd9;
+  color: #155c30;
+}
+.numbers .now,
+.choices .selected {
+  background: #1d61a7;
+  color: white;
+}
+.choices {
+  align-items: stretch;
+  flex-direction: column;
+}
+.choices button {
+  text-align: start;
+}
+.choices button[lang="ar"] {
+  text-align: right;
+}
+.keys button {
+  padding: 1px 9px;
+  line-height: 1.35;
+}
+.keys {
+  direction: rtl;
+}
+.bad {
+  background: #ffe4df;
+  color: #932d26;
+}
+.pending {
+  background: #fff0c5;
+  color: #704d0c;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.pair {
+  border-top: 3px solid #dbdeca;
+  padding-top: 14px;
+}
+.result {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #d7dccc;
+  white-space: nowrap;
+}
+audio {
+  width: min(100%, 340px);
+  display: block;
+  margin: 6px 0 12px;
+}
+.keys + button {
+  margin-top: 12px;
+}
+#notice:not(:empty) {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  background: #223e3c;
+  color: white;
+  border-radius: 14px;
+  padding: 12px 18px;
+  width: max-content;
+  max-width: 93vw;
+}
+.filters label {
+  min-width: 120px;
+  flex: 1;
+}
+.step {
+  padding-left: 22px;
+}
+textarea.ar {
+  width: 100%;
+  min-height: 88px;
+}
+.stat {
+  padding: 12px;
+  background: #f0f4e9;
+  border-radius: 10px;
+}
+a {
+  color: #12645a;
+}
+.blank {
+  color: #55645a;
+}
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+progress {
+  width: min(100%, 370px);
+  accent-color: #15715b;
+}
+@media (max-width: 570px) {
+  main {
+    padding: 14px 12px 70px;
+  }
+  .bar,
+  nav {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  nav {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .hero {
+    padding: 21px;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tile {
+    padding: 12px;
+    margin: 0 0 8px;
+  }
+  .tile img {
+    width: 46px;
+    height: 44px;
+    float: none;
+  }
+  .tile h2 {
+    font-size: 18px;
+  }
+  .ar {
+    font-size: 26px;
+  }
+  .keys {
+    gap: 4px;
+  }
+  .keys button {
+    min-width: 38px;
+  }
+  #who {
+    font-size: 13px;
+  }
+}
+[hidden] {
+  display: none !important;
+}
